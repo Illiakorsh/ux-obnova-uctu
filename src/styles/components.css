@@ -1,0 +1,342 @@
+/* Rozloženie */
+.app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sds-space-300);
+  padding: var(--sds-space-600);
+}
+
+.toolbar,
+.frame {
+  width: min(100%, 24.375rem);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.frame {
+  display: flex;
+  flex-direction: column;
+  min-height: min(52.75rem, calc(100dvh - 6rem));
+  background: var(--sds-color-background-default);
+  border: 1px solid var(--sds-color-border-default);
+  border-radius: var(--sds-radius-small);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--sds-space-300);
+  min-height: 4.5rem;
+  padding: var(--sds-space-400);
+}
+
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-space-600);
+  padding: var(--sds-space-600);
+}
+
+.screen__content,
+.screen__actions,
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.screen__content {
+  gap: var(--sds-space-600);
+}
+
+.screen__actions {
+  gap: var(--sds-space-300);
+  margin-top: auto;
+}
+
+.stack {
+  gap: var(--sds-space-600);
+  padding: 0;
+  list-style: none;
+}
+
+/* Tlačidlá */
+.button {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--sds-space-200) var(--sds-space-300);
+  border: 1px solid transparent;
+  border-radius: var(--sds-radius-small);
+  background: transparent;
+  cursor: pointer;
+}
+
+.button--primary {
+  background: var(--sds-color-background-brand);
+  color: var(--sds-color-text-on-brand);
+}
+
+.button--primary:hover {
+  background: var(--sds-color-background-brand-hover);
+}
+
+.button--neutral {
+  background: var(--sds-color-background-neutral);
+  border-color: var(--sds-color-border-strong);
+}
+
+.button--neutral:hover {
+  background: var(--sds-color-border-default);
+}
+
+.button--subtle:hover,
+.icon-button:hover {
+  background: var(--sds-color-background-secondary);
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sds-radius-small);
+  background: transparent;
+  cursor: pointer;
+}
+
+.link-button {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: var(--sds-space-100);
+  cursor: pointer;
+}
+
+/* Formuláre */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-space-200);
+}
+
+.field__label {
+  font-weight: 600;
+}
+
+/* Okraj je tmavší než vo Figme, aby spĺňal kontrast 3 : 1 (WCAG 1.4.11). */
+.input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--sds-space-300) var(--sds-space-400);
+  background: var(--sds-color-background-default);
+  border: 1px solid var(--sds-color-border-strong);
+  border-radius: var(--sds-radius-small);
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--sds-color-border-danger);
+}
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-space-600);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.radio-group legend {
+  padding: 0;
+  margin-bottom: var(--sds-space-600);
+}
+
+.radio {
+  display: flex;
+  align-items: center;
+  gap: var(--sds-space-300);
+  cursor: pointer;
+}
+
+.radio input {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: var(--sds-color-background-brand);
+}
+
+.radio:has(input:checked) {
+  border-color: var(--sds-color-border-strong);
+}
+
+/* Karty a zoznamy */
+.card {
+  padding: var(--sds-space-400);
+  border: 1px solid var(--sds-color-border-default);
+  border-radius: var(--sds-radius-small);
+}
+
+.card--link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-space-100);
+  color: inherit;
+  text-decoration: none;
+  border-color: var(--sds-color-border-strong);
+}
+
+.card--link:hover {
+  background: var(--sds-color-background-secondary);
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-space-300);
+  padding-left: 2.25rem;
+}
+
+.steps li {
+  padding-left: var(--sds-space-200);
+}
+
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-space-300);
+  list-style: none;
+}
+
+.checklist li {
+  display: flex;
+  align-items: center;
+  gap: var(--sds-space-300);
+}
+
+.checklist .icon,
+.success .icon {
+  color: var(--sds-color-text-positive);
+}
+
+.device {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sds-space-400);
+}
+
+.success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sds-space-600);
+  text-align: center;
+}
+
+/* Spätná väzba */
+.notification {
+  display: flex;
+  gap: var(--sds-space-300);
+  padding: var(--sds-space-400);
+  border: 1px solid;
+  border-radius: var(--sds-radius-small);
+}
+
+.notification--success {
+  background: var(--sds-color-background-positive);
+  border-color: var(--sds-color-border-positive);
+  color: var(--sds-color-text-positive);
+}
+
+.notification--danger {
+  background: var(--sds-color-background-danger);
+  border-color: var(--sds-color-border-danger);
+  color: var(--sds-color-text-danger);
+}
+
+.tag {
+  display: inline-block;
+  padding: var(--sds-space-200);
+  border-radius: var(--sds-radius-small);
+  line-height: 1;
+}
+
+.card .tag {
+  margin-top: var(--sds-space-400);
+}
+
+.tag--positive {
+  background: var(--sds-color-background-positive-tag);
+  color: var(--sds-color-text-positive);
+}
+
+.tag--warning {
+  background: var(--sds-color-background-warning);
+  color: var(--sds-color-text-warning);
+}
+
+.tag--danger {
+  background: var(--sds-color-background-danger-tag);
+  color: var(--sds-color-text-danger);
+}
+
+/* Ikony */
+.icon {
+  display: block;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon--small {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.icon--medium {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.icon--large {
+  width: 2.5rem;
+  height: 2.5rem;
+  stroke-width: 1.5;
+}
+
+/* Mobil: obrazovka cez celý displej */
+@media (max-width: 30rem) {
+  .app {
+    justify-content: flex-start;
+    gap: 0;
+    padding: 0;
+    background: var(--sds-color-background-default);
+  }
+
+  .toolbar {
+    padding: 0 var(--sds-space-600);
+    border-bottom: 1px solid var(--sds-color-border-default);
+  }
+
+  .frame {
+    flex: 1;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+  }
+}
