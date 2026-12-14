@@ -28,7 +28,7 @@ Aplikácia beží na adrese, ktorú vypíše Vite (zvyčajne http://localhost:51
 
 ## Videoprezentácia
 
-VIDEO_URL
+https://www.youtube.com/watch?v=wACftA302vI
 
 ## Štruktúra projektu
 
