@@ -20,6 +20,15 @@ ol {
   margin: 0;
 }
 
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
 h1 {
   font-size: 1.25rem;
   font-weight: 500;

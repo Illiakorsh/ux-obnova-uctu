@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { AnnouncerProvider } from './components/Announcer'
+import { Progress } from './components/Progress'
 import { Header } from './components/Screen'
 import { ScenarioFlow } from './flow/ScenarioFlow'
-import { screenGroup, screenTitles } from './flow/screens'
+import { screenGroup, screenStep, screenTitles } from './flow/screens'
 import { useRouter } from './flow/useRouter'
 import { ScenarioPicker } from './screens/ScenarioPicker'
 
@@ -23,7 +24,7 @@ export default function App() {
 
   return (
     <AnnouncerProvider>
-      <div className="app">
+      <div className={scenario ? 'app app--flow' : 'app'}>
         {scenario && (
           <nav className="toolbar" aria-label="Prototyp">
             <button type="button" className="link-button" onClick={() => open(null)}>
@@ -32,6 +33,7 @@ export default function App() {
             <span className="muted">{scenario.toUpperCase()}</span>
           </nav>
         )}
+        {scenario && <Progress current={screenStep[screen]} />}
         <main className="frame">
           <Header title={title} onBack={scenario && screen !== 'intro' ? back : undefined} />
           {scenario ? (

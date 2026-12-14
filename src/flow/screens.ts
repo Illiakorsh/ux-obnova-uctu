@@ -41,3 +41,21 @@ export function screenGroup(screen: ScreenId): string {
   if (screen === 'activityReported') return 'activity'
   return screen
 }
+
+/** Poradie kroku v recoverySteps (od 0). -1 = ešte sa nezačalo, 5 = všetko hotové. */
+export const screenStep: Record<ScreenId, number> = {
+  intro: -1,
+  verify: 0,
+  code: 0,
+  codeResent: 0,
+  codeError: 0,
+  codeNew: 0,
+  codeNewResent: 0,
+  codeVerified: 1,
+  password: 1,
+  devices: 2,
+  activity: 3,
+  activityReported: 3,
+  done: 4,
+  twoFactor: 5,
+}

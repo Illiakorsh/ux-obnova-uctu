@@ -43,7 +43,7 @@ src/
 
 Dizajnový systém vychádza zo Simple Design System použitého vo Figme (farby, rozostupy, zaoblenia, typografia Inter).
 
-**Responzivita a prístupnosť:** na mobile je obrazovka cez celý displej, na desktope v strede ako karta; každé pole má `label`; chyby a potvrdenia sa oznamujú cez `aria-live`; všetko sa dá ovládať klávesnicou a má viditeľný fokus. Oba scenáre boli prejdené v prehliadači Chromium s automatickou kontrolou axe (bez nájdených porušení) a skontrolované pri šírkach 320, 390 a 768 px. Ručný test s čítačkou obrazovky neprebehol.
+**Responzivita a prístupnosť:** na mobile je obrazovka cez celý displej, na tablete v strede ako karta, na širokej obrazovke (od 960 px) je vľavo prehľad krokov obnovy a vpravo aktuálna obrazovka; každé pole má `label`; chyby a potvrdenia sa oznamujú cez `aria-live`; všetko sa dá ovládať klávesnicou a má viditeľný fokus. Oba scenáre boli prejdené v prehliadači Chromium s automatickou kontrolou axe (bez nájdených porušení) a skontrolované pri šírkach 320, 390, 768, 844, 1024 a 1440 px. Ručný test s čítačkou obrazovky neprebehol.
 
 ## Reflexia
 

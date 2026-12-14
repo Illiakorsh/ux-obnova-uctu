@@ -67,6 +67,10 @@
   list-style: none;
 }
 
+.screen__actions:empty {
+  display: none;
+}
+
 /* Tlačidlá */
 .button {
   width: 100%;
@@ -319,12 +323,17 @@
   stroke-width: 1.5;
 }
 
+.progress {
+  display: none;
+}
+
 /* Mobil: obrazovka cez celý displej */
 @media (max-width: 30rem) {
   .app {
     justify-content: flex-start;
     gap: 0;
     padding: 0;
+    padding-top: env(safe-area-inset-top);
     background: var(--sds-color-background-default);
   }
 
@@ -338,5 +347,137 @@
     min-height: 0;
     border: 0;
     border-radius: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Tablet: širšia karta v strede */
+@media (min-width: 30.01rem) {
+  .toolbar,
+  .frame {
+    width: min(100%, 32rem);
+  }
+
+  /* Výber scenára má málo obsahu, karta nie je umelo vysoká. */
+  .app:not(.app--flow) .frame {
+    min-height: 0;
+  }
+}
+
+/* Desktop: prehľad krokov vľavo, obrazovka vpravo */
+@media (min-width: 60rem) {
+  .toolbar,
+  .frame {
+    width: min(100%, 36rem);
+  }
+
+  .app--flow .frame {
+    min-height: min(36rem, calc(100dvh - 8rem));
+  }
+
+  .header {
+    padding: var(--sds-space-600) 3rem 0;
+  }
+
+  .screen {
+    padding: var(--sds-space-600) 3rem 3rem;
+  }
+
+  .app--flow {
+    display: grid;
+    grid-template-columns: 16rem 36rem;
+    grid-template-areas:
+      'toolbar toolbar'
+      'progress frame';
+    /* Ukotvené hore: pri vyššej obrazovke panel ani lišta neposkočia. */
+    place-content: start center;
+    align-items: start;
+    padding-top: clamp(1.5rem, 8dvh, 5rem);
+    column-gap: 3rem;
+  }
+
+  .app--flow .toolbar {
+    grid-area: toolbar;
+    width: 100%;
+  }
+
+  .app--flow .frame {
+    grid-area: frame;
+  }
+
+  .progress {
+    display: block;
+    grid-area: progress;
+    padding-top: 2rem;
+  }
+
+  .progress__list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .progress__step {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--sds-space-400);
+    padding-bottom: 2rem;
+    color: var(--sds-color-text-secondary);
+  }
+
+  /* Spojnica medzi krokmi */
+  .progress__step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 2rem;
+    bottom: 0;
+    left: calc(1rem - 1px);
+    width: 2px;
+    background: var(--sds-color-border-default);
+  }
+
+  .progress__step[aria-current='step'] {
+    color: var(--sds-color-text-default);
+    font-weight: 600;
+  }
+
+  .progress__step--done {
+    color: var(--sds-color-text-default);
+  }
+
+  .progress__marker {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--sds-color-border-strong);
+    border-radius: 50%;
+    background: var(--sds-color-background-default);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .progress__step[aria-current='step'] .progress__marker {
+    border-color: var(--sds-color-background-brand);
+    background: var(--sds-color-background-brand);
+    color: var(--sds-color-text-on-brand);
+  }
+
+  .progress__step--done .progress__marker {
+    border-color: var(--sds-color-border-positive);
+    background: var(--sds-color-background-positive);
+    color: var(--sds-color-text-positive);
+  }
+
+  /* Kroky už ukazuje bočný panel; v úvode ostávajú len pre čítačku obrazovky. */
+  .steps {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
